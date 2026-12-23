@@ -1,0 +1,38 @@
+[project]
+name = "cc-vaults"
+version = "0.1.0rc1"
+description = "USDC vaults on HyperEVM that trade on HyperCore"
+readme = "README.md"
+license = "AGPL-3.0-only"
+requires-python = ">=3.11"
+dependencies = [
+    "hyper-vyper==0.1.2", # pins vyper==0.4.3
+]
+
+[dependency-groups]
+dev = [
+    "titanoboa==0.2.8",
+    "hyper-vyper[testing]==0.1.2",
+    "hypothesis",
+    "pytest",
+    "ruff",
+    "pytest-xdist>=3.8.0",
+]
+docs = ["zensical==0.0.70"]
+
+[tool.uv]
+package = false
+# Titanoboa pins an older MkDocs stack. Build docs separately from contract tests.
+conflicts = [
+    [{ group = "dev" }, { group = "docs" }],
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "script"]
+addopts = "-n auto"
+
+[tool.coverage.run]
+plugins = ["boa.coverage"]
+source = ["src"]
+

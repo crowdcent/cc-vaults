@@ -1,0 +1,134 @@
+/* cc-vaults docs: a light CrowdCent touch on the default theme.
+   Brand rules: sharp corners, no accent bars, cyan on Dark Abyss,
+   Poppins for prose, Consolas/Monaco for data and code. */
+
+:root {
+  --brand-primary: #005380;
+  --brand-accent: #62e4fb;
+  --bg-primary: #001926;
+  --bg-secondary: #01334a;
+  --bg-dark-subtle: #0a2936;
+  --border-color: rgba(98, 228, 251, 0.2);
+
+  --md-code-font: "Consolas", "Monaco", monospace;
+}
+
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+
+/* Light scheme: blue links */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: var(--brand-primary);
+  --md-accent-fg-color: var(--brand-primary);
+  --md-typeset-a-color: var(--brand-primary);
+
+  --rule-color: #dde4ea;
+}
+
+/* Dark scheme: Dark Abyss background, cyan accent */
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: var(--bg-primary);
+  --md-default-bg-color--light: var(--bg-primary);
+  --md-primary-fg-color: var(--brand-accent);
+  --md-accent-fg-color: var(--brand-accent);
+  --md-typeset-a-color: var(--brand-accent);
+  --md-code-bg-color: var(--bg-dark-subtle);
+  --md-footer-bg-color: var(--bg-primary);
+  --md-footer-bg-color--dark: var(--bg-primary);
+  --md-typeset-table-color: var(--border-color);
+
+  --rule-color: var(--border-color);
+}
+
+/* The teal mark is faint on white, so the light scheme shows it in black */
+[data-md-color-scheme="default"] .md-logo img {
+  content: url("../images/cc-vaults-mark-black-small.svg");
+}
+
+/* Hairline under the tabs */
+.md-tabs {
+  border-bottom: 1px solid var(--rule-color);
+}
+
+/* Figures from script/figures.py. Hairlines, direct labels, one accent, red only
+   for a stop or a loss. All figure text uses the system sans, because Poppins at
+   11px renders with uneven letter spacing in SVG. */
+.md-typeset figure.cc-fig {
+  display: block;
+  width: auto;
+  margin: 1.6em 0;
+  overflow-x: auto;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.cc-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* On a phone, a wide timeline shrinks only until its 11px text reads at about
+   8px, and then it scrolls sideways. */
+.cc-fig.wide svg { min-width: 480px; }
+
+.cc-fig .panels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.6rem;
+}
+.cc-fig .panels svg { flex: 1 1 300px; }
+
+.md-typeset .cc-fig figcaption {
+  max-width: 40rem;
+  margin: 0.6em 0 0;
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-style: normal;
+  text-align: left;
+  color: var(--md-default-fg-color--light);
+}
+
+.cc-fig text { fill: var(--md-default-fg-color--light); }
+.cc-fig text.ink { fill: var(--md-default-fg-color); }
+.cc-fig text.small { font-size: 11px; }
+
+.cc-fig line, .cc-fig path { fill: none; stroke-width: 1; }
+.cc-fig .rule { stroke: var(--md-default-fg-color--lighter); }
+.cc-fig .rule.strong { stroke: var(--md-default-fg-color--light); }
+.cc-fig .rule.faint { stroke: var(--md-default-fg-color--lightest); }
+.cc-fig .wait { stroke: var(--md-default-fg-color--light); }
+.cc-fig .dash { stroke-dasharray: 3 3; }
+.cc-fig .series { stroke: var(--md-default-fg-color--light); stroke-width: 1.5; }
+.cc-fig .need { stroke: var(--md-default-fg-color--light); stroke-dasharray: 4 3; }
+.cc-fig .price { stroke: var(--md-typeset-a-color); stroke-width: 2; }
+.cc-fig .flow { stroke: var(--md-typeset-a-color); stroke-width: 3; }
+.cc-fig .claim { stroke: var(--md-typeset-a-color); stroke-width: 4; }
+.cc-fig .stop { stroke: var(--cc-fig-stop); }
+.cc-fig .band { fill: var(--md-default-fg-color--lightest); }
+.cc-fig path.accf, .cc-fig .accf { fill: var(--md-typeset-a-color); }
+.cc-fig .stopf { fill: var(--cc-fig-stop); }
+.cc-fig .tone1 { fill: var(--md-default-fg-color--lightest); }
+.cc-fig .tone2 { fill: var(--md-default-fg-color--lighter); }
+.cc-fig .tone3 { fill: var(--md-typeset-a-color); fill-opacity: 0.45; }
+.cc-fig .seg { stroke: var(--md-default-bg-color); stroke-width: 2; }
+.cc-fig rect.need { fill: none; }
+.cc-fig .hollow { fill: var(--md-default-bg-color); stroke: var(--md-default-fg-color--light); }
+
+[data-md-color-scheme="default"] { --cc-fig-stop: #c0392b; }
+[data-md-color-scheme="slate"] { --cc-fig-stop: #ff7b6b; }
+
+/* Box diagrams are Excalidraw files with the scene inside the SVG. Open one in
+   excalidraw.com or the VS Code Excalidraw extension, edit it and save it back
+   with "Embed scene" on. Draw in the house style: sloppiness "Architect", sharp
+   edges, Helvetica, ink #001926, arrows #005380, stops #c0392b, notes #9fb3c2.
+   Dark mode inverts each one, and the hue turn keeps the blue and the red. */
+[data-md-color-scheme="slate"] img[src$=".excalidraw.svg"] {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+.md-typeset .status { opacity: 0.55; vertical-align: -0.1em; }

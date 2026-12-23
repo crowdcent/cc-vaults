@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+      - run: uv sync --locked
+      - run: uv run pytest
+      - run: uv run ruff check .
+      - run: uv run hyper-vyper-check-source src/vault.vy
+      - run: uv run hyper-vyper-check-source src/factory.vy
+      - run: uv run hyper-vyper-check-source src/allowlist.vy
+      - name: Check the hyper-vyper modules that the contracts import
+        run: |
+          lib=$(uv run python -c "import hyper_vyper; print(hyper_vyper.__path__[0])")
+          uv run hyper-vyper-check-source "$lib"/constants.vy "$lib"/conversions.vy "$lib"/core_writer.vy "$lib"/precompiles.vy
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+      - run: UV_PROJECT_ENVIRONMENT=.venv-docs uv run --locked --only-group docs zensical build --strict
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        if: github.repository == 'crowdcent/cc-vaults' && !github.event.repository.private && github.event_name != 'pull_request'
+        with:
+          path: site/
+
+  deploy-docs:
+    if: github.repository == 'crowdcent/cc-vaults' && !github.event.repository.private && github.event_name != 'pull_request'
+    needs: [contracts, docs]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

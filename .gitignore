@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+
+# Keys and vault records
+.env*
+.deployments/
+
+# Docs
+.venv-docs/
+site/
+.cache/

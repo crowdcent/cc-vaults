@@ -1,0 +1,93 @@
+[project]
+site_name = "cc-vaults"
+site_description = "A vault on HyperEVM. The manager trades the money on HyperCore but cannot take it, and anyone can check the price onchain."
+site_author = "CrowdCent"
+copyright = 'Made by <a href="https://crowdcent.com">CrowdCent</a>'
+docs_dir = "docs"
+site_dir = "site"
+dev_addr = "127.0.0.1:8000"
+extra_css = ["assets/stylesheets/extra.css"]
+site_url = "https://crowdcent.github.io/cc-vaults/"
+repo_url = "https://github.com/crowdcent/cc-vaults"
+repo_name = "crowdcent/cc-vaults"
+nav = [
+  { "Overview" = [
+    { "Overview" = "index.md" },
+    { "Deposits" = "concepts/deposits.md" },
+    { "Redemptions" = "concepts/redemptions.md" },
+    { "Prices" = "concepts/pricing.md" },
+    { "Fees" = "concepts/fees.md" },
+    { "Safety" = "concepts/safety.md" },
+    { "Principles" = "principles.md" },
+  ] },
+  { "Guides" = [
+    { "Deposit and redeem" = "guides/deposit.md" },
+    { "Run a vault" = "guides/run.md" },
+  ] },
+  { "Reference" = [
+    { "Vault contract" = "reference/vault.md" },
+    { "Factory" = "reference/factory.md" },
+    { "Allowlist" = "reference/allowlist.md" },
+    { "Settings and limits" = "reference/settings.md" },
+  ] },
+]
+
+[project.theme]
+language = "en"
+features = [
+  "navigation.tabs",
+  "navigation.sections",
+  "navigation.path",
+  "navigation.footer",
+  "navigation.top",
+  "toc.follow",
+  "content.code.copy",
+  "search.highlight",
+]
+font.text = "Poppins"
+logo = "assets/images/cc-vaults-mark-teal-small.svg"
+favicon = "assets/images/cc-vaults-favicon.svg"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "custom"
+accent = "custom"
+toggle.icon = "material/brightness-7"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "custom"
+accent = "custom"
+toggle.icon = "material/brightness-4"
+toggle.name = "Switch to light mode"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+pymdownx.details = {}
+pymdownx.emoji = { emoji_index = "zensical.extensions.emoji.twemoji", emoji_generator = "zensical.extensions.emoji.to_svg" }
+pymdownx.highlight = { anchor_linenums = true }
+pymdownx.inlinehilite = {}
+pymdownx.snippets = { base_path = ["."], check_paths = true }
+pymdownx.superfences = {}
+
+[project.extra]
+generator = false
+
+[[project.extra.social]]
+icon = "fontawesome/brands/discord"
+link = "https://discord.gg/v6ZSGuTbQS"
+name = "CrowdCent on Discord"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/x-twitter"
+link = "https://x.com/CrowdCent"
+name = "CrowdCent on X"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/crowdcent/cc-vaults"
+name = "cc-vaults on GitHub"
